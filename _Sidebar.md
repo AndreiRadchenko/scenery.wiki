@@ -1,2 +1,2 @@
 - [Home](/Home.md)
-- [AuthStack](AuthStack-Navigator.md)
+- [AuthStack](AuthStack-Navigator)
