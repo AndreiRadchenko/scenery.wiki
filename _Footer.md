@@ -1,1 +1,1 @@
-[LinkedIn](https://www.linkedin.com/in/andrii-radchenko-a0a44576)   <a href="mailto:d4100kx@gmail.com" target="_blank">Email!</a>
+[LinkedIn](https://www.linkedin.com/in/andrii-radchenko-a0a44576) | <a href="mailto:d4100kx@gmail.com" target="_blank">Email!</a>
