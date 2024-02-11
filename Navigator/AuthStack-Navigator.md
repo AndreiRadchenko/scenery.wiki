@@ -20,7 +20,9 @@ Auth screens contain login and register form. On **Expo 50** I faced with proble
 
    * **_Cons:_** Relatively complicated implementation
 
-### PasswordInput component:
+### Code
+
+ <details><summary>PasswordInput component</summary>
 
 ```js
 const PASSWORD_MASK_CHAR = '*';
@@ -69,7 +71,9 @@ export const PasswordInput = ({
 };
 ```
 
-### pushToPassword helper function
+</details>
+
+ <details><summary>pushToPassword helper function</summary>
 
 ```js
 // function for password hidden input store in formik value. When password input is
@@ -99,3 +103,5 @@ export const pushToPassword = (
   }
 };
 ```
+
+</details>
