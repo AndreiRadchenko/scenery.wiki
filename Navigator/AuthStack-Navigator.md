@@ -8,4 +8,94 @@ Auth screens contain login and register form. On **Expo 50** I faced with proble
 
    * **_Cons:_** Keyboard still flickering though KeyboardAvoidingView doesn't
 
-2. Refuse from `secureTextEntry={isPasswordHidden}` prop and solve Keyboard Flickering problem. Cover TextInput with another Text that shows dots or chars according to `isPasswordHidden`
+2. Refuse from `secureTextEntry={isPasswordHidden}` prop solve Keyboard Flickering problem. Cover TextInput with another Text that shows dots or chars according to `isPasswordHidden`
+
+   - **_Prof:_** Simple implementation.
+
+   * **_Cons:_** No cursor visible in upper Text
+
+3. Implement function for handle input with \* and pass it to onTextChange. This is approach I've implemented.
+
+   - **_Prof:_** No problem with cursor.
+
+   * **_Cons:_** Relatively complicated implementation
+
+### PasswordInput component:
+
+```js
+const PASSWORD_MASK_CHAR = '*';
+
+export const PasswordInput = ({
+  maxLength = 31,
+  error,
+  placeholder = 'Password',
+  value,
+  onChangeText,
+}) => {
+  const [isPasswordHidden, setIsPasswordHidden] = useState(true);
+
+  const handlePasswordChange = (newPass) => {
+    pushToPassword(newPass, value, onChangeText, isPasswordHidden);
+  };
+
+  const getHiddenPassword = useCallback(() => {
+    const inputTxt = value.substring(0);
+    if (!inputTxt) {
+      return '';
+    }
+    if (!isPasswordHidden) {
+      return inputTxt;
+    }
+    return Array(inputTxt.length).fill(PASSWORD_MASK_CHAR).join('');
+  }, [value, isPasswordHidden]);
+
+  return (
+    <Styled.PasswordWrapper>
+      <Styled.Input
+        maxLength={maxLength}
+        isError={error}
+        placeholder={placeholder}
+        value={getHiddenPassword()}
+        onChangeText={handlePasswordChange}
+      />
+      <Styled.Error>{error}</Styled.Error>
+      <Styled.ShowPassword
+        onPress={() => setIsPasswordHidden((prevState) => !prevState)}
+      >
+        {isPasswordHidden ? 'Show' : 'Hide'}
+      </Styled.ShowPassword>
+    </Styled.PasswordWrapper>
+  );
+};
+```
+
+### pushToPassword helper function
+
+```js
+// function for password hidden input store in formik value. When password input is
+// hidden value contains *** and last character
+export const pushToPassword = (
+  newPass,
+  formikPass,
+  formikSetPass,
+  isPasswordHidden
+) => {
+  if (newPass === '') {
+    formikSetPass('');
+    return;
+  }
+  if (!isPasswordHidden) {
+    formikSetPass(newPass);
+    return;
+  } else {
+    if (newPass.length > formikPass.length) {
+      const newChar = newPass.substring(formikPass.length);
+      formikSetPass(formikPass.concat(newChar));
+      return;
+    } else if (newPass.length < formikPass.length) {
+      formikSetPass('');
+      return;
+    }
+  }
+};
+```
