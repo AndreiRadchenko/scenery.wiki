@@ -1,4 +1,4 @@
-# Navigations
+# Navigation
 
 ![App Navigation](./images/app-navigation.png)
 

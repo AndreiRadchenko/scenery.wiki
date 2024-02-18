@@ -1,3 +1,3 @@
 - [Home](Home)
-- [AuthStack](AuthStack-Navigator)
+- [Password-Input-Issue](Password-Input-Issue)
 - [React-Navigation-Native](React-Navigation-Native)
