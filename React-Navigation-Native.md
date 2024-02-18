@@ -1,3 +1,9 @@
+# Navigations
+
+![App Navigation](./images/app-navigation.png)
+
+[Link to escalidraw](https://excalidraw.com/#json=ItsjuR4kqpAnhmr2Vc7jb,FQiXloiWDDulBNEN8e4b7w)
+
 # Screens
 
 ## Auth
