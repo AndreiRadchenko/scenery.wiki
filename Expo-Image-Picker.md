@@ -1,6 +1,6 @@
 # Take photo in react-native
 
-<img src="./images/image-picker/action-sheet.PNG" width="180px"/> <img src="./images/image-picker/create-photo.PNG" width="180px"/> <img src="./images/image-picker/pick-image.PNG" width="180px"/>
+<img src="./images/image-picker/action-sheet.PNG" width="180px"/> <img src="./images/image-picker/no-permission.jpg" width="180px"/> <img src="./images/image-picker/create-photo.PNG" width="180px"/> <img src="./images/image-picker/pick-image.PNG" width="180px"/>
 
 I've used [expo-image-picker](https://www.npmjs.com/package/expo-image-picker) and [@expo/react-native-action-sheet](https://www.npmjs.com/package/@expo/react-native-action-sheet) to take photo or pick image for avatar on Registration screen, Profile screen and CreatePost screen.
 
@@ -60,7 +60,7 @@ const { takePhoto, pickImage, requiredPermission, isLocationLoading } =
 const showActionSheetMenu = useActionSheetMenu(takePhoto, pickImage);
 ```
 
-4. Hook up `showActionSheetMenu` to the button on form
+4. Hook up `showActionSheetMenu` to the button in form
 
 ```js
 <Styled.UploadImageButton
