@@ -4,4 +4,5 @@
 - [React-Navigation-Native](React-Navigation-Native)
 - [Expo-Image-Picker](Expo-Image-Picker)
 - [MapView](MapView)
+- [React-Native-Modal, Gesture-Handler](React-Native-Modal--Gesture-Handler)
 - [Firebase](Firebase)
