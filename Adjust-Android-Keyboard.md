@@ -9,8 +9,8 @@ I didn't use KeyboardAvoidingView, instead I did it by:
 - prevent any keyboard impact on view. It's native behavior for iOs but not trivial for android.
 - Next step was to create animation for form translate on keyboardWillShow (ios) and keyboardDidShow (android doesn't have keyboardWillShow)
 
-<img src='./images/login-form/login-form-animation.gif' style='height: 600px'>
-<img src='./images/login-form/register-form-animation.gif' style='height: 600px'>
+<img src='./images/login-form/login-form-animation.gif' style='width: 300px'>
+<img src='./images/login-form/register-form-animation.gif' style='width: 300px'>
 
 First of all you need to understand three modes for `softwareKeyboardLayoutMode`: `pan`, `resize` in expo app.json (adjustPan, adjustResize, adjustNothing in android activity manifest .xml)
 
@@ -135,8 +135,8 @@ export const useKeyboardVisible = () => {
 
 ## View behavior with keyboard open on Comments screen.
 
-<img src='./images/login-form/comments.gif' style='height: 600px'>
-<img src='./images/login-form/comments2.gif' style='height: 600px'>
+<img src='./images/login-form/comments.gif' style='width: 300px'>
+<img src='./images/login-form/comments2.gif' style='width: 300px'>
 
 With `softwareKeyboardLayoutMode: 'resize'` keyboard can decrease height of screen components if they have height set in percent or if its component is descendant of ScrollView. In first case root view height will be recalculated (initial screen height minus keyboard height) and component will occupy it percent part of recalculated root view. In second case ScrollView will shrink to make room for keyboard.
 
