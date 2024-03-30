@@ -9,8 +9,8 @@ I didn't use KeyboardAvoidingView, instead I did it by:
 - prevent any keyboard impact on view. It's native behavior for iOs but not trivial for android.
 - Next step was to create animation for form translate on keyboardWillShow (ios) and keyboardDidShow (android doesn't have keyboardWillShow)
 
-<img src='./images/login-form/login-form-animation.gif' width="300p">
-<img src='./images/login-form/register-form-animation.gif' width="300p">
+<img src='./images/login-form/login-form-animation.gif' width="300px">
+<img src='./images/login-form/register-form-animation.gif' width="300px">
 
 First of all you need to understand three modes for `softwareKeyboardLayoutMode`: `pan`, `resize` in expo app.json (adjustPan, adjustResize, adjustNothing in android activity manifest .xml)
 
