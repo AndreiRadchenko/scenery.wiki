@@ -8,3 +8,4 @@
 - [React-Native-Modal, Gesture-Handler](React-Native-Modal--Gesture-Handler)
 - [Bottom-Sheet-Modal](Bottom-Sheet-Modal)
 - [Firebase](Firebase)
+- [Redux, Avatar-URL-in-Comments](Redux)
