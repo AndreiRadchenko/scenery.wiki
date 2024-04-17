@@ -5,7 +5,7 @@
 
 ## Adding email verification to firebase authentication
 
-[Firebase doc](https://firebase.google.com/docs/auth/web/manage-users#web-modular-api_6) | [Stackowerflow discuss](https://stackoverflow.com/questions/63257785/firebaseuser-isemailverified-is-always-returning-false-even-after-verifying-emai)
+[Firebase doc](https://firebase.google.com/docs/auth/web/manage-users#web-modular-api_6) | [Stackowerflow discussion](https://stackoverflow.com/questions/63257785/firebaseuser-isemailverified-is-always-returning-false-even-after-verifying-emai)
 
 Instead of using the fact of existing user in firebase for access protected routes in my app, I'll use `state.isLoggedIn: auth.currentUser.emailVerified`.
 
@@ -128,7 +128,7 @@ export const logIn = createAsyncThunk(
 
 ## Open email client from react-native application
 
-[Stackowerflow discuss](https://stackoverflow.com/questions/44594818/how-to-launch-and-open-email-client-react-native) | [Stackowerflow discuss 2](https://stackoverflow.com/questions/72890929/how-to-open-mail-app-inbox-directly-in-react-native) | [Article](https://davidl.fr/blog/react-native-expo-email-app)
+[Stackowerflow discussion](https://stackoverflow.com/questions/44594818/how-to-launch-and-open-email-client-react-native) | [Stackowerflow discussion 2](https://stackoverflow.com/questions/72890929/how-to-open-mail-app-inbox-directly-in-react-native) | [Article](https://davidl.fr/blog/react-native-expo-email-app)
 
 To open email client from Scenery app I wrote `openMailClient` function:
 
@@ -167,7 +167,7 @@ export const openMailClient = () => {
 
 ## Customize firebase authentication management email
 
-[Firebase help](https://support.google.com/firebase/answer/7000714) | [Stackowerflow discuss](https://stackoverflow.com/questions/50075602/firebase-authentication-email-customisation) | [Custom email action handler](https://firebase.google.com/docs/auth/custom-email-handler) |
+[Firebase help](https://support.google.com/firebase/answer/7000714) | [Stackowerflow discussion](https://stackoverflow.com/questions/50075602/firebase-authentication-email-customisation) | [Custom email action handler](https://firebase.google.com/docs/auth/custom-email-handler) |
 
 You can slightly impact firebase auth email view:
 
