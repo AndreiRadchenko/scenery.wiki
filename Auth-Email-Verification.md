@@ -171,15 +171,15 @@ export const openMailClient = () => {
 
 You can slightly impact firebase auth email view:
 
-<img src='./images/email-verification/project-setting-name.jpg' width="80%">
+![project settings](./images/email-verification/project-setting-name.jpg)
 
 _project settings / name_
 
-<img src='./images/email-verification/authentication-template.jpg' width="80%">
+![authentication template](./images/email-verification/authentication-template.jpg)
 
 _authentication template_
 
-<img src='./images/email-verification/verification-email.jpg' width="80%">
+![verification email](./images/email-verification/verification-email.jpg)
 
 _verification email_
 
