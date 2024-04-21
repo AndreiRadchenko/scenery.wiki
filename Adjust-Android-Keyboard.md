@@ -18,12 +18,14 @@ First of all you need to understand three modes for `softwareKeyboardLayoutMode`
 
 ## How to prevent android view resizing or moving on keyboard show in expo
 
-Expo doesn't have `adjustNothing` mode. To achieve such behavior for android app I left default `resize` mode for `softwareKeyboardLayoutMode` in expo app.json and used trick in component composition: `style={{ minHeight: Math.round(Dimensions.get('window').height) `
+Expo doesn't have `adjustNothing` mode. To achieve such behavior for android app I left default `resize` mode for `softwareKeyboardLayoutMode` in expo app.json and used trick in component composition: `style={{ minHeight: Math.round(Dimensions.get('window').height) + StatusBar.currentHeight `
+
+You should probably add `StatusBar.currentHeight` if background image cover status bar as well.
 
 Pay attention to style={{flex: 1}} in outer components.
 
 ```js
-import { Dimensions } from 'react-native';
+import { Dimensions, StatusBar } from 'react-native';
 
 export const LoginScreen = ({ navigation, route }) => {
 
@@ -42,7 +44,7 @@ export const LoginScreen = ({ navigation, route }) => {
         <Styled.BgImage
           resizeMode="cover"
           source={require('../../../../assets/img/PhotoBG-compressed.jpg')}
-          style={{ minHeight: Math.round(Dimensions.get('window').height) }} // <-- This trick doesn't allow BgImage resize on keyboard show
+          style={{ minHeight: Math.round(Dimensions.get('window').height) + StatusBar.currentHeight}} // <-- This trick doesn't allow BgImage resize on keyboard show
         >
           <Styled.LoginForm
             keyboardHeight={keyboardHeight}
