@@ -10,3 +10,4 @@
 - [Firebase](Firebase)
 - [Redux, Avatar-URL-in-Comments](Redux)
 - [Email verification in firebase auth](Auth-Email-Verification)
+- [App Publish](App-Publish)
