@@ -11,4 +11,5 @@
 - [Redux, Avatar-URL-in-Comments](Redux)
 - [Email verification in firebase auth](Auth-Email-Verification)
 - [Splash Screen](SplashScreen)
+- [Status Bar](StatusBar)
 - [App Publish](App-Publish)
