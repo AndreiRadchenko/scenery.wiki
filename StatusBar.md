@@ -18,6 +18,8 @@ On android, StatusBar translucent option is adjusted separately for SplashScreen
 If you call this while SplashScreen visible, SplashScreen leaps. If you call it when app screen is visible — app screen will leap.
 To address this issue, I tied the event of adjusting StatusBar to the moment one frame before SplashScreen is replaced by app screen. I've sat SplashScreen `"resizeMode": "cover",` so SplashScreen image gets a bit enlarged before it disappears. Something like one frame animation. And it looks better than layout leap when StatusBar become translucent on SplashScreen or app screen.
 
+<img src='./images/statusbar.gif' width='300px'/>
+
 `App.js`
 
 ```js
