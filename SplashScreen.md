@@ -71,32 +71,39 @@ export const UseRoute = ({ hideSplashScreen, isLoggedIn }) => {
     ...
 ```
 
-To avoid white screen between Splash and Login or Posts screen I'd made use trick with expo app.json parameters. Set backgroundColor of whole app to transparent:
+To avoid white screen between Splash and Login or Posts screen I'd made use 2 sec delay before SplashScreen hiding:
 
-`app.json`
+`App.js`
 
 ```js
-{
-   "expo": {
-      name: "MyAwesomeApp",
-      backgroundColor: "#00000000"
-   }
+const onLayoutRootView = useCallback(async () => {
+  if (fontsLoaded) {
+    await delay(
+      () =>
+        StatusBar.pushStackEntry({
+          barStyle: 'dark-content',
+          translucent: true,
+          animated: true,
+          backgroundColor: 'transparent',
+        }),
+      2000 // 2 sec delay for loading and render data
+    );
+    delay(SplashScreen.hideAsync, 33); // hide SplashScreen one frame after StatusBar gets translucent
+  }
+}, [fontsLoaded]);
+
+if (!fontsLoaded) {
+  return null;
 }
 ```
 
-For android I used `android.splash.resizeMode: native` to prevent leap while splash showing.
+I make use of delay function for delayed execution of callback passed to it.
 
-`app.json`
+`delay.js`
 
 ```js
- "android": {
-      "config": {
-        "googleMaps": {
-          "apiKey": "AIzaSyAGFn8i7iCiS1i-csHsLtpI1wloSrSYO4M"
-        }
-      },
-      "jsEngine": "hermes",
-      "splash": {
-        "resizeMode": "native"
-      },
+export const delay = (fun, timeout) =>
+  new Promise((resolve) => setTimeout(resolve, timeout))
+    .then(fun)
+    .catch((e) => console.log(e.message));
 ```
